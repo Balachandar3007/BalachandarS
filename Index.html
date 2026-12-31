@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S. Balachandar — UiPath RPA Developer &amp; Software Engineer</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-surface: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #fa4616; /* UiPath-inspired ember accent */
+      --accent-dark: #c9340c;
+      --navy: #0f172a;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 78px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      backdrop-filter: blur(12px);
+      background-color: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--accent));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent) !important;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-accent:hover,
+    .btn-accent:focus {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn-outline-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-outline-accent:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .text-accent {
+      color: var(--accent) !important;
+    }
+
+    .bg-accent-subtle {
+      background-color: rgba(250, 70, 22, 0.1) !important;
+      color: var(--accent-dark) !important;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 5.25rem 0 4.25rem;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(250, 70, 22, 0.12), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(15, 23, 42, 0.08), transparent 45%),
+        var(--bg-surface);
+    }
+
+    .metrics-panel {
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 1.25rem;
+      box-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.9rem;
+    }
+
+    /* Cards */
+    .lift-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .lift-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.22);
+      border-color: rgba(250, 70, 22, 0.35);
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px solid rgba(250, 70, 22, 0.3);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.75rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.47rem;
+      top: 0.45rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(250, 70, 22, 0.2);
+    }
+
+    /* Custom nav pills */
+    .nav-pills .nav-link.active {
+      background-color: var(--accent) !important;
+      color: #fff !important;
+    }
+
+    .toast-container {
+      z-index: 1090;
+    }
+
+    @media print {
+      .navbar, #contact, .filter-bar, .no-print, .toast-container {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+      }
+      .lift-card, .metrics-panel {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="92">
+
+  <!-- Sticky Navbar -->
+  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-dark" href="#hero">
+        <span class="brand-monogram">SB</span>
+        <span>S. Balachandar</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button type="button" class="btn btn-accent btn-sm rounded-pill px-3 py-2" data-bs-toggle="modal" data-bs-target="#resumeModal">
+              <i class="bi bi-file-earmark-person me-1"></i>CV Summary
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="badge rounded-pill bg-accent-subtle px-3 py-2 mb-3 fw-semibold">
+            <i class="bi bi-cpu-fill me-1"></i> Software Engineer, Cognizant &bull; UiPath RPA Specialization
+          </span>
+          <h1 class="display-4 fw-extrabold mb-3" style="font-weight: 800; letter-spacing: -0.02em;">
+            S. Balachandar
+          </h1>
+          <p class="lead text-secondary mb-4 mx-auto mx-lg-0" style="max-width: 39rem;">
+            Enterprise <strong>UiPath RPA Developer</strong> designing resilient, queue-driven automations on <strong>REFramework</strong>. Delivered <strong>20+ production processes</strong> across finance, claims, and ERP workflows with strict governance and exception recovery.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+            <a href="#projects" class="btn btn-accent btn-lg rounded-pill px-4 shadow-sm">
+              <i class="bi bi-diagram-3-fill me-2"></i>View Automation Projects
+            </a>
+            <a href="#contact" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+              <i class="bi bi-send me-2"></i>Contact Me
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="metrics-panel p-4 p-md-5">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <div>
+                <div class="text-uppercase small fw-bold text-warning" style="letter-spacing: 0.08em;">RPA Telemetry</div>
+                <h2 class="h5 fw-bold mb-0 mt-1">Career Impact Snapshot</h2>
+              </div>
+              <span class="badge rounded-pill text-bg-light text-dark">June 2026</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="metric-tile p-3 d-flex align-items-center justify-content-between">
+                  <div>
+                    <div class="small text-light text-opacity-75">Total IT Experience</div>
+                    <div class="h3 fw-bold mb-0 text-white">8.1 Years</div>
+                  </div>
+                  <i class="bi bi-calendar-check fs-2 text-warning"></i>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="metric-tile p-3 h-100">
+                  <div class="small text-light text-opacity-75">UiPath RPA</div>
+                  <div class="h3 fw-bold mb-0 text-white">6 Years</div>
+                  <small class="text-light text-opacity-50">Unattended &amp; Hybrid</small>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="metric-tile p-3 h-100">
+                  <div class="small text-light text-opacity-75">REFramework Bots</div>
+                  <div class="h3 fw-bold mb-0 text-white">20+</div>
+                  <small class="text-light text-opacity-50">Automated Processes</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top border-light border-opacity-10 small text-light text-opacity-75 d-flex align-items-center justify-content-between">
+              <span><i class="bi bi-building me-1"></i>Cognizant</span>
+              <span><i class="bi bi-shield-lock me-1"></i>Orchestrator Governed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About Section -->
+    <section id="about" class="py-5">
+      <div class="container py-3">
+        <div class="row gy-4 align-items-start">
+          <div class="col-lg-7">
+            <div class="section-eyebrow mb-2">About Me</div>
+            <h2 class="h2 fw-bold mb-3">Enterprise RPA Architecture Built for Predictability</h2>
+            <p class="text-secondary mb-3">
+              I am <strong>S. Balachandar</strong>, a Software Engineer at <strong>Cognizant</strong> with <strong>8.1 years</strong> of IT experience (reported June 2026) and <strong>6 years</strong> dedicated to <strong>UiPath RPA development</strong>. Over the past six years, I have transitioned from broad application engineering into specialized intelligent automation—delivering <strong>20+ automated processes</strong> using <strong>REFramework</strong>.
+            </p>
+            <p class="text-secondary mb-0">
+              My engineering approach emphasizes transactional isolation, deterministic Business Rule vs. System Exception separation, idempotent Orchestrator Queue retries, credential governance, and auditable SLA telemetry so bots scale safely under peak enterprise loads.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="lift-card p-4">
+              <h3 class="h6 fw-bold text-uppercase text-secondary mb-3" style="letter-spacing: 0.06em;">Core Engineering Pillars</h3>
+              <ul class="list-unstyled mb-0 vstack gap-3">
+                <li class="d-flex gap-3">
+                  <i class="bi bi-check-circle-fill text-accent fs-5 flex-shrink-0"></i>
+                  <div>
+                    <div class="fw-semibold">REFramework State Discipline</div>
+                    <div class="small text-secondary">Init, Get Transaction Data, Process, and End Process with clean cleanup hooks.</div>
+                  </div>
+                </li>
+                <li class="d-flex gap-3">
+                  <i class="bi bi-check-circle-fill text-accent fs-5 flex-shrink-0"></i>
+                  <div>
+                    <div class="fw-semibold">Exception &amp; Retry Governance</div>
+                    <div class="small text-secondary">Scoped MaxRetryNumber policies, screenshot diagnostics, and dead-letter routing.</div>
+                  </div>
+                </li>
+                <li class="d-flex gap-3">
+                  <i class="bi bi-check-circle-fill text-accent fs-5 flex-shrink-0"></i>
+                  <div>
+                    <div class="fw-semibold">Orchestrator &amp; Security Hygiene</div>
+                    <div class="small text-secondary">Assets, Storage Buckets, RBAC folders, and zero hardcoded secrets.</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Technologies Section -->
+    <section id="skills" class="py-5 bg-white border-top border-bottom">
+      <div class="container py-3">
+        <div class="text-center mb-4">
+          <div class="section-eyebrow mb-2">Capabilities</div>
+          <h2 class="h2 fw-bold">Skills &amp; Technologies</h2>
+        </div>
+
+        <ul class="nav nav-pills justify-content-center gap-2 mb-4" id="skillsTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#tab-uipath" type="button" role="tab">UiPath &amp; REFramework</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#tab-integrations" type="button" role="tab">Integrations &amp; Data</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#tab-devops" type="button" role="tab">DevOps &amp; Governance</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#tab-domains" type="button" role="tab">Enterprise Domains</button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="skillsTabContent">
+          <div class="tab-pane fade show active" id="tab-uipath" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-2"><i class="bi bi-layers-fill text-accent me-2"></i>UiPath Platform &amp; REFramework</h3>
+                  <p class="text-secondary small mb-3">Transactional &amp; tabular REFramework customizations, Dispatcher/Performer split, and Object Repository selectors.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <span class="badge rounded-pill text-bg-light border">REFramework</span>
+                    <span class="badge rounded-pill text-bg-light border">Studio / StudioX</span>
+                    <span class="badge rounded-pill text-bg-light border">Orchestrator Queues</span>
+                    <span class="badge rounded-pill text-bg-light border">UI Automation (Modern)</span>
+                    <span class="badge rounded-pill text-bg-light border">Action Center</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-2"><i class="bi bi-shield-exclamation text-accent me-2"></i>Resilience Patterns</h3>
+                  <p class="text-secondary small mb-3">Deterministic recovery strategies for transient VDI latency, ERP timeouts, and malformed payloads.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <span class="badge rounded-pill text-bg-light border">Business vs. System Exceptions</span>
+                    <span class="badge rounded-pill text-bg-light border">Global Exception Handler</span>
+                    <span class="badge rounded-pill text-bg-light border">Idempotent Deduplication</span>
+                    <span class="badge rounded-pill text-bg-light border">Graceful Shutdown</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-integrations" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-2"><i class="bi bi-file-earmark-code text-accent me-2"></i>Document &amp; API Automation</h3>
+                  <p class="text-secondary small mb-3">Hybrid API-first execution paired with OCR extraction and human-in-the-loop validation.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <span class="badge rounded-pill text-bg-light border">Document Understanding</span>
+                    <span class="badge rounded-pill text-bg-light border">REST / SOAP APIs</span>
+                    <span class="badge rounded-pill text-bg-light border">JSON / XML Parsing</span>
+                    <span class="badge rounded-pill text-bg-light border">Mail (Graph / Exchange)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-2"><i class="bi bi-database text-accent me-2"></i>Data &amp; Scripting</h3>
+                  <p class="text-secondary small mb-3">High-throughput tabular reconciliation, LINQ queries, and database verification.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <span class="badge rounded-pill text-bg-light border">VB.NET / C# Invoke Code</span>
+                    <span class="badge rounded-pill text-bg-light border">LINQ</span>
+                    <span class="badge rounded-pill text-bg-light border">SQL Queries</span>
+                    <span class="badge rounded-pill text-bg-light border">Excel Macros / DataTables</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-devops" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-2"><i class="bi bi-git text-accent me-2"></i>CI/CD &amp; Source Control</h3>
+                  <p class="text-secondary small mb-3">Automated NuGet packaging, semantic versioning, and controlled environment promotions.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <span class="badge rounded-pill text-bg-light border">Git / Azure DevOps</span>
+                    <span class="badge rounded-pill text-bg-light border">NuGet Packaging</span>
+                    <span class="badge rounded-pill text-bg-light border">Workflow Analyzer</span>
+                    <span class="badge rounded-pill text-bg-light border">Code Reviews</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h5 fw-bold mb-2"><i class="bi bi-graph-up-arrow text-accent me-2"></i>Governance &amp; Observability</h3>
+                  <p class="text-secondary small mb-3">SLA tracking, audit trails, credential rotation, and CoE compliance standards.</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <span class="badge rounded-pill text-bg-light border">PDD / SDD Authoring</span>
+                    <span class="badge rounded-pill text-bg-light border">SLA &amp; Queue Monitoring</span>
+                    <span class="badge rounded-pill text-bg-light border">Insights Reporting</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-domains" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h6 fw-bold mb-2">Finance &amp; Accounting</h3>
+                  <p class="text-secondary small mb-0">Invoice ingestion, 3-way PO matching, AP aging reconciliations, and month-end close checklists.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h6 fw-bold mb-2">Claims &amp; Healthcare Ops</h3>
+                  <p class="text-secondary small mb-0">Eligibility checks, queue prioritization, adjudications support, and SLA breach alerts.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="lift-card p-4 h-100">
+                  <h3 class="h6 fw-bold mb-2">Supply Chain &amp; ERP</h3>
+                  <p class="text-secondary small mb-0">Sales order fulfillment, inventory sync, carrier status updates, and master data hygiene.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section id="projects" class="py-5">
+      <div class="container py-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <div class="section-eyebrow mb-2">Case Studies</div>
+            <h2 class="h2 fw-bold mb-0">Selected RPA Automations</h2>
+          </div>
+
+          <div class="btn-group flex-wrap filter-bar" role="group" aria-label="Filter RPA projects">
+            <button type="button" class="btn btn-accent btn-sm rounded-start-pill px-3 filter-btn" data-filter="all">All</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm px-3 filter-btn" data-filter="reframework">REFramework</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm px-3 filter-btn" data-filter="doc-api">Document &amp; API</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-end-pill px-3 filter-btn" data-filter="hybrid">Attended / Hybrid</button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Project 1 -->
+          <div class="col-md-6 project-item" data-category="reframework">
+            <article class="lift-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-accent-subtle">REFramework</span>
+                <small class="text-secondary">Unattended</small>
+              </div>
+              <h3 class="h5 fw-bold">Invoice &amp; AP Reconciliation</h3>
+              <p class="text-secondary small flex-grow-1">
+                Dispatcher/Performer pipeline matching vendor invoices against POs and ERP receipts with automated variance routing.
+              </p>
+              <button type="button" class="btn btn-outline-accent btn-sm rounded-pill mt-2 align-self-start"
+                data-bs-toggle="modal" data-bs-target="#projectModal"
+                data-title="Invoice & AP Reconciliation"
+                data-badge="REFramework • Unattended"
+                data-arch="Dispatcher reads ERP export &amp; pushes Reference-keyed items to Orchestrator Queue; Performer runs REFramework with 3-way match."
+                data-queues="Queue: AP_Invoices_Queue | Assets: ERP_Creds, Variance_Threshold_Config"
+                data-retry="System Exceptions: MaxRetry 2 with exponential backoff &amp; screenshot. Business Exceptions: Logged &amp; routed to AP review."
+                data-impact="Reduced manual AP reconciliation effort by ~70% with zero duplicate postings.">
+                Architecture Details <i class="bi bi-arrow-up-right ms-1"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="col-md-6 project-item" data-category="doc-api">
+            <article class="lift-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-primary-subtle text-primary">Document &amp; API</span>
+                <small class="text-secondary">Action Center</small>
+              </div>
+              <h3 class="h5 fw-bold">Claims Queue Processing</h3>
+              <p class="text-secondary small flex-grow-1">
+                Extracts structured fields from multi-format claim packets, validates policy APIs, and escalates low-confidence items.
+              </p>
+              <button type="button" class="btn btn-outline-accent btn-sm rounded-pill mt-2 align-self-start"
+                data-bs-toggle="modal" data-bs-target="#projectModal"
+                data-title="Claims Queue Processing"
+                data-badge="Document &amp; API • Action Center"
+                data-arch="Document Understanding extractor feeds validation rules; REST API checks member eligibility before REFramework updates."
+                data-queues="Queue: Claims_Intake_Queue | Assets: PolicyAPI_Endpoint, Confidence_Cutoff"
+                data-retry="Transient API 5xx retried in REFramework; low-confidence docs suspended to Action Center tasks."
+                data-impact="Cut average claim triage turnaround from hours to minutes while maintaining audit traceability.">
+                Architecture Details <i class="bi bi-arrow-up-right ms-1"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="col-md-6 project-item" data-category="reframework">
+            <article class="lift-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-accent-subtle">REFramework</span>
+                <small class="text-secondary">ERP Integration</small>
+              </div>
+              <h3 class="h5 fw-bold">ERP Order Fulfillment</h3>
+              <p class="text-secondary small flex-grow-1">
+                Processes B2B purchase orders into ERP sales orders, verifies stock allocations, and dispatches confirmation notices.
+              </p>
+              <button type="button" class="btn btn-outline-accent btn-sm rounded-pill mt-2 align-self-start"
+                data-bs-toggle="modal" data-bs-target="#projectModal"
+                data-title="ERP Order Fulfillment"
+                data-badge="REFramework • ERP Integration"
+                data-arch="Idempotent REFramework Performer validates SKU availability, creates order headers, and archives audit logs to Storage Bucket."
+                data-queues="Queue: ERP_Orders_Queue | Assets: SAP_VDI_Asset, Notification_DL"
+                data-retry="Unique Reference prevents double order creation; VDI session resets cleanly on System Exception."
+                data-impact="Standardized peak-season order entry across 20+ REFramework-compliant deployments.">
+                Architecture Details <i class="bi bi-arrow-up-right ms-1"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="col-md-6 project-item" data-category="hybrid">
+            <article class="lift-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-success-subtle text-success-emphasis">Attended / Hybrid</span>
+                <small class="text-secondary">SLA Ops</small>
+              </div>
+              <h3 class="h5 fw-bold">Exception &amp; SLA Monitor</h3>
+              <p class="text-secondary small flex-grow-1">
+                Consolidates Orchestrator queue aging, failed transactions, and SLA risk digests with one-click agent re-queue helpers.
+              </p>
+              <button type="button" class="btn btn-outline-accent btn-sm rounded-pill mt-2 align-self-start"
+                data-bs-toggle="modal" data-bs-target="#projectModal"
+                data-title="Exception & SLA Monitor"
+                data-badge="Attended / Hybrid • SLA Ops"
+                data-arch="Scheduled Orchestrator API collector aggregates queue states and pairs with an attended assistant trigger for ops leads."
+                data-queues="Queue: SLA_Digest_Queue | Assets: Orchestrator_API_Token, SLA_Window_Hours"
+                data-retry="Read-only telemetry queries with safe token refresh and non-blocking alert dispatch."
+                data-impact="Improved mean time to resolution (MTTR) on stalled queues and prevented SLA breaches.">
+                Architecture Details <i class="bi bi-arrow-up-right ms-1"></i>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-5 bg-white border-top border-bottom">
+      <div class="container py-3">
+        <div class="row gy-4">
+          <div class="col-lg-4">
+            <div class="section-eyebrow mb-2">Career Progression</div>
+            <h2 class="h2 fw-bold mb-3">Experience Timeline</h2>
+            <p class="text-secondary">
+              8.1 years in IT (reported June 2026), including 6 years specialized in UiPath RPA engineering.
+            </p>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="lift-card p-4">
+                  <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+                    <h3 class="h5 fw-bold mb-0">Software Engineer — UiPath RPA</h3>
+                    <span class="badge bg-accent-subtle">Cognizant</span>
+                  </div>
+                  <div class="text-secondary small fw-medium mb-2">Enterprise Automation &bull; 6 Years UiPath Track</div>
+                  <p class="text-secondary mb-0">
+                    Architected, built, and maintained 20+ automated processes on REFramework, partnering with stakeholders on PDD/SDD, Orchestrator governance, and production SLA stability.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="lift-card p-4">
+                  <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+                    <h3 class="h5 fw-bold mb-0">RPA Developer &amp; Solution Specialist</h3>
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis">UiPath CoE Focus</span>
+                  </div>
+                  <div class="text-secondary small fw-medium mb-2">Dispatcher/Performer &amp; Integration Delivery</div>
+                  <p class="text-secondary mb-0">
+                    Standardized reusable libraries, exception-handling templates, API/UI hybrid flows, and release checklists across finance and operations teams.
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div class="lift-card p-4">
+                  <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+                    <h3 class="h5 fw-bold mb-0">IT &amp; Application Engineering Foundation</h3>
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis">8.1 Yrs Total (June 2026)</span>
+                  </div>
+                  <div class="text-secondary small fw-medium mb-2">Systems, Scripting &amp; Process Analysis</div>
+                  <p class="text-secondary mb-0">
+                    Built core troubleshooting, SQL, and SDLC discipline prior to specializing full-time in UiPath intelligent automation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+      <div class="container py-3">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="lift-card p-4 p-md-5">
+              <div class="text-center mb-4">
+                <div class="section-eyebrow mb-2">Connect</div>
+                <h2 class="h2 fw-bold mb-2">Get in Touch with S. Balachandar</h2>
+                <p class="text-secondary mb-0">
+                  Discuss UiPath RPA architecture, REFramework modernization, or engineering opportunities.
+                </p>
+              </div>
+
+              <!-- One-click copy helpers -->
+              <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 copy-btn" data-copy="s.balachandar.rpa@example.com" data-label="Email">
+                  <i class="bi bi-envelope me-1"></i>Copy Email
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 copy-btn" data-copy="https://www.linkedin.com/in/s-balachandar-rpa" data-label="LinkedIn URL">
+                  <i class="bi bi-linkedin me-1"></i>Copy LinkedIn
+                </button>
+              </div>
+
+              <div id="formAlert" class="alert alert-success d-none rounded-3" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Inquiry validated and staged locally (connect to your backend or Formspree endpoint for live delivery).
+              </div>
+
+              <form id="contactForm" class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                  <label for="nameInput" class="form-label fw-medium">Your Name</label>
+                  <input type="text" class="form-control form-control-lg" id="nameInput" placeholder="Priya Nair" required />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="emailInput" class="form-label fw-medium">Email Address</label>
+                  <input type="email" class="form-control form-control-lg" id="emailInput" placeholder="priya@company.com" required />
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label for="messageInput" class="form-label fw-medium">Message / Automation Scope</label>
+                  <textarea class="form-control" id="messageInput" rows="4" placeholder="Share process volume, target systems, or REFramework requirements..." required></textarea>
+                  <div class="invalid-feedback">Please enter a message.</div>
+                </div>
+                <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+                  <small class="text-secondary"><i class="bi bi-shield-check me-1"></i>Enterprise-friendly &amp; confidential.</small>
+                  <button type="submit" class="btn btn-accent btn-lg rounded-pill px-5">
+                    Send Inquiry <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 bg-dark text-light">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="small text-secondary">
+        &copy; <span id="year"></span> S. Balachandar &bull; Software Engineer, Cognizant. Experience snapshot (8.1 yrs IT, 6 yrs UiPath) reported June 2026.
+      </div>
+      <div class="d-flex gap-3 fs-5">
+        <a href="#hero" class="text-light text-opacity-75" aria-label="Top"><i class="bi bi-arrow-up-circle"></i></a>
+        <a href="#projects" class="text-light text-opacity-75" aria-label="Projects"><i class="bi bi-diagram-3"></i></a>
+        <a href="#contact" class="text-light text-opacity-75" aria-label="Contact"><i class="bi bi-envelope-fill"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <span id="modalBadge" class="badge bg-accent-subtle mb-1">REFramework</span>
+            <h5 class="modal-title fw-bold" id="projectModalLabel">Project Title</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body vstack gap-3">
+          <div>
+            <div class="small fw-bold text-uppercase text-secondary">Workflow Architecture</div>
+            <p id="modalArch" class="mb-0"></p>
+          </div>
+          <div>
+            <div class="small fw-bold text-uppercase text-secondary">Queues &amp; Assets</div>
+            <p id="modalQueues" class="mb-0 font-monospace small"></p>
+          </div>
+          <div>
+            <div class="small fw-bold text-uppercase text-secondary">Retry &amp; Exception Logic</div>
+            <p id="modalRetry" class="mb-0"></p>
+          </div>
+          <div class="p-3 rounded-3 bg-light border">
+            <div class="small fw-bold text-uppercase text-accent">Business Impact</div>
+            <p id="modalImpact" class="mb-0 fw-medium"></p>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-dark rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV / Resume Summary Modal -->
+  <div class="modal fade" id="resumeModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold" id="resumeModalLabel">S. Balachandar — CV Summary</h5>
+            <small class="text-secondary">Software Engineer, Cognizant &bull; UiPath RPA Specialist</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-3 text-center">
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-light border">
+                <div class="h4 fw-bold text-accent mb-0">8.1 Yrs</div>
+                <small class="text-secondary">IT Exp. (June 2026)</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-light border">
+                <div class="h4 fw-bold text-accent mb-0">6 Yrs</div>
+                <small class="text-secondary">UiPath RPA</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-light border">
+                <div class="h4 fw-bold text-accent mb-0">20+</div>
+                <small class="text-secondary">REFramework Bots</small>
+              </div>
+            </div>
+          </div>
+          <p class="small text-secondary mb-2">
+            <strong>Highlights:</strong> End-to-end UiPath automation delivery across AP reconciliation, claims queues, ERP fulfillment, and SLA monitoring using Dispatcher/Performer patterns, Orchestrator queues/assets, Document Understanding, and CI/CD governance.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Print / Save PDF
+          </button>
+          <button type="button" class="btn btn-accent rounded-pill px-4" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="toastMessage" class="toast-body">
+          <i class="bi bi-check2-circle text-success me-2"></i>Action completed.
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Shared toast helper
+    const toastEl = document.getElementById('appToast');
+    const toastMessage = document.getElementById('toastMessage');
+    const bsToast = new bootstrap.Toast(toastEl, { delay: 3200 });
+    function showToast(text) {
+      toastMessage.innerHTML = `<i class="bi bi-check2-circle text-success me-2"></i>${text}`;
+      bsToast.show();
+    }
+
+    // Project category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.classList.toggle('btn-accent', b === btn);
+          b.classList.toggle('btn-outline-secondary', b !== btn);
+        });
+        projectItems.forEach((item) => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('d-none', !match);
+        });
+      });
+    });
+
+    // Populate Project Architecture Modal
+    const projectModal = document.getElementById('projectModal');
+    projectModal.addEventListener('show.bs.modal', (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) return;
+      document.getElementById('projectModalLabel').textContent = trigger.dataset.title || '';
+      document.getElementById('modalBadge').textContent = trigger.dataset.badge || '';
+      document.getElementById('modalArch').textContent = trigger.dataset.arch || '';
+      document.getElementById('modalQueues').textContent = trigger.dataset.queues || '';
+      document.getElementById('modalRetry').textContent = trigger.dataset.retry || '';
+      document.getElementById('modalImpact').textContent = trigger.dataset.impact || '';
+    });
+
+    // Copy helpers (iframe-safe fallback)
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.copy || '';
+        const label = btn.dataset.label || 'Value';
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = value;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'absolute';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          showToast(`${label} copied to clipboard.`);
+        } catch (err) {
+          showToast(`Unable to copy ${label}.`);
+        }
+      });
+    });
+
+    // Contact form validation
+    const contactForm = document.getElementById('contactForm');
+    const formAlert = document.getElementById('formAlert');
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!contactForm.checkValidity()) {
+        event.stopPropagation();
+        contactForm.classList.add('was-validated');
+        return;
+      }
+      formAlert.classList.remove('d-none');
+      showToast('Inquiry validated and staged locally.');
+      contactForm.reset();
+      contactForm.classList.remove('was-validated');
+    });
+  </script>
+</body>
+</html>
